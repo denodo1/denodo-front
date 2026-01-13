@@ -10,4 +10,8 @@ export default defineConfig({
       "@": path.resolve(__dirname, "src"),
     },
   },
+  server: {
+    port: 8090,        // ← 여기!
+    strictPort: true,  // 이미 사용 중이면 실패 (다른 포트로 안 튐)
+  },
 });
