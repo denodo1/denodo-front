@@ -11,7 +11,7 @@ export default defineConfig({
     },
   },
   server: {
-    port: 8090,        // ← 여기!
-    strictPort: true,  // 이미 사용 중이면 실패 (다른 포트로 안 튐)
+    port: 8090,
+    strictPort: true,  // 이미 사용 중이면 실패 (다른 포트 로 임의 로드 되지않음)
   },
 });
