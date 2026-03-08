@@ -10,7 +10,7 @@ export type PostListResponse = {
 
 export async function getPostList(params?: { page?: number; size?: number }) {
   // 백엔드가 파라미터를 아직 안 받더라도, 프론트는 준비해둠
-  const res = await http.get<PostListResponse>("/api/post", { params });
+  const res = await http.get<PostListResponse>("/post", { params });
   const data = res.data;
   return {
     size: data.size ?? params?.size ?? 10,
@@ -21,21 +21,33 @@ export async function getPostList(params?: { page?: number; size?: number }) {
 }
 
 export async function getPost(id: number) {
-  const res = await http.get(`/api/post/${id}`);
+  const res = await http.get(`/post/${id}`);
   return mapRawPost(res.data);
 }
 
-export async function createPost(payload: { postTitle: string; postContent: string; postAuthor: string }) {
-  const res = await http.post("/api/post", payload);
-  return res.data; // {result:"OK"}
+export async function createPost(payload: {
+  postTitle: string;
+  postContent: string;
+  postAuthor: string;
+  fileIdList?: number[];
+}) {
+  const res = await http.post("/post", payload);
+  return res.data; // {result:"OK"} 또는 {postId:...}
 }
 
-export async function modifyPost(id: number, payload: { postTitle: string; postContent: string }) {
-  const res = await http.put(`/api/post/${id}`, payload);
+export async function modifyPost(
+  id: number,
+  payload: {
+    postTitle: string;
+    postContent: string;
+    fileIdList?: number[];
+  }
+) {
+  const res = await http.put(`/post/${id}`, payload);
   return res.data;
 }
 
 export async function removePost(id: number) {
-  const res = await http.delete(`/api/post/${id}`);
+  const res = await http.delete(`/post/${id}`);
   return res.data;
 }

@@ -27,7 +27,7 @@ const excerpt = computed(() => {
 });
 
 function goDetail() {
-  router.push(`/post/${props.post.postId}`);
+  router.push(`/edit/${props.post.postId}`);
 }
 </script>
 

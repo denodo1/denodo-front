@@ -8,6 +8,16 @@ export type Post = {
   postDelYn: string;
   createDate: string;
   updateDate: string;
+  files: PostFile[];
+};
+
+// 업로드된 파일 타입 (프론트 기준)
+export type PostFile = {
+  fileId: number;
+  url: string;           // "/uploads/2026/01/xxx.png"
+  originName?: string;
+  saveName?: string;
+  fileSize?: number;
 };
 
 export function mapRawPost(raw: RawPost): Post {
@@ -19,6 +29,17 @@ export function mapRawPost(raw: RawPost): Post {
     postDelYn: String(raw.POST_DEL_YN ?? raw.postDelYn ?? "N"),
     createDate: String(raw.CREATE_DATE ?? raw.createDate ?? ""),
     updateDate: String(raw.UPDATE_DATE ?? raw.updateDate ?? ""),
+    files: Array.isArray(raw.files)
+      ? raw.files
+          .map((f: any) => ({
+            fileId: Number(f.fileId ?? 0),
+            url: String(f.url ?? ""), // "/uploads/..."
+            originName: f.originName,
+            saveName: f.saveName,
+            fileSize: f.fileSize != null ? Number(f.fileSize) : undefined,
+          }))
+          .filter((f) => f.fileId > 0 && !!f.url)
+      : [],
   };
 }
 
